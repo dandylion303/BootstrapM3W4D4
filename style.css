@@ -1,0 +1,134 @@
+.logo {
+    max-height: 50px;
+}
+
+.avatar {
+    max-height: 40px;
+}
+
+#page-header{
+    padding-top: 80px;
+}
+
+.genres-dropdown {
+    border: solid 1px white;
+    background-color: black;
+    border-radius: 0px;
+}
+
+.view-choice>button {
+    border: solid 1px white;
+}
+
+.view-choice>button:hover {
+    background-color: black !important;
+}
+
+.movies-container {
+    padding-right: 0px !important;
+    visibility: hidden;
+    opacity: 0%;
+    position: relative;
+    transform: transition;
+}
+
+.movies-container.is-visible {
+    visibility: visible;
+    animation: showMovies 1s forwards;
+}
+
+@keyframes showMovies {
+    from {
+        opacity: 0%
+    }
+
+    to {
+        opacity: 100%
+    }
+}
+
+.movies-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 140px;
+    height: 89%;
+    background: linear-gradient(to right, transparent, black);
+    z-index: 2;
+}
+
+
+.movie {
+    position: relative;
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+.movie:hover {
+    transform: scale(1.05);
+    z-index: 5;
+}
+
+.movie p {
+    position: absolute;
+    left: 15px;
+    transition: transform 1s ease-out;
+}
+
+.movie:hover p {
+    transform: translateY(-30px);
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent, black);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.movie:hover .overlay {
+    opacity: 1;
+}
+
+/* --- MOBILE (Meno di 768px) --- */
+@media (max-width: 767px) {
+    .movie {
+        flex: 0 0 43%;
+    }
+}
+
+/* --- TABLET (Da 768px a 991px) --- */
+@media (min-width: 768px) and (max-width: 991px) {
+    .movie {
+        flex: 0 0 29%;
+    }
+}
+
+/* --- DESKTOP (Da 992px in su) --- */
+@media (min-width: 992px) {
+    .movie {
+        flex: 0 0 15.5%;
+    }
+
+}
+
+@media (min-width: 768px) {
+    footer {
+        width: 60%;
+        margin: auto;
+    }
+}
+
+
+/* Nasconde la barra di scorrimento su Chrome/Safari*/
+.movie-slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Nasconde barra su Firefox e IE */
+.movie-slider {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
